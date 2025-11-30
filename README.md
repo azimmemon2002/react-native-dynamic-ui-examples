@@ -1,97 +1,132 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native Dynamic UI Examples (Android)
 
-# Getting Started
+> Real examples of how mobile apps update UI without releasing new Play Store builds.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 🚀 Overview
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+This repo shows practical techniques to update UI, text, features, icons, and screens **without publishing a new Android release**.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+It supports the blog:  
+👉 **How Mobile Apps Update UI Without Play Store Releases**  
+[Dynamic UI Blog](https://azimmemon2002.github.io/blog/dynamic-mobile-ui-updates-without-play-store-updates/)
 
-```sh
-# Using npm
+---
+
+## 🔧 Techniques Demonstrated
+
+Each screen inside the app shows a different real-world technique.
+
+| Method                  | Description                                          |
+| ----------------------- | ---------------------------------------------------- |
+| Server-Driven UI (SDUI) | Render UI dynamically from JSON config               |
+| Firebase Remote Config  | Control UI, text, and feature flags from the cloud   |
+| Dynamic App Icons       | Switch Android app icons without Play Store updates  |
+| WebView Dynamic Content | Load and communicate with web content inside the app |
+| Hybrid Native + Web     | Mix native UI with real-time web-powered UI          |
+
+---
+
+## 📂 Project Structure
+
+```bash
+src/
+  navigation/         # App navigation setup
+  sdui/               # Server-Driven UI example
+  remoteConfig/       # Firebase Remote Config example
+  dynamicIcon/        # Dynamic Android app icon switching
+  webview/            # WebView + Hybrid examples
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/azimmemon2002/react-native-dynamic-ui-examples.git
+cd react-native-dynamic-ui-examples
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start Metro
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+### 4. Run the Android app
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## 🔥 Firebase Remote Config Setup
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+If you want to test Remote Config:
 
-```sh
-bundle install
+1. Create a Firebase project
+2. Add an Android app with your package name or use these `com.dynamicuiexamples`
+3. Download `google-services.json`
+4. Place it in:
+
+```bash
+android/app/google-services.json
 ```
 
-Then, and every time you update your native dependencies, run:
+5. Enable Remote Config in Firebase Console
+6. Create parameters like:
 
-```sh
-bundle exec pod install
-```
+| Key                 | Example Value          |
+| ------------------- | ---------------------- |
+| banner_message      | Hello from Firebase 👋 |
+| enable_new_checkout | true                   |
+| primary_color       | #FF5722                |
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### ⚠️ Important Notes (Very Important for Testing)
 
-```sh
-# Using npm
-npm run ios
+- After creating or changing values in Firebase Console, you **must click `Publish changes`**.
+- Restart the Android app after publishing changes.
+- The app will only fetch new values when it restarts (or after fetch interval expires).
 
-# OR using Yarn
-yarn ios
-```
+If you don’t publish or restart:
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+- The app will continue using **cached** or **default** values.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
+> Note: This demo works with fallback values even if Firebase is not connected.
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🧩 Dynamic App Icons (Android)
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+This example shows how to switch Android launcher icons without a Play Store update. It uses:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- `activity-alias` entries in `AndroidManifest.xml`
+- A native Kotlin module (`IconSwitcherModule.kt`)
 
-## Congratulations! :tada:
+Included icons: **Default**, **Winter**, **Summer**
 
-You've successfully run and modified your React Native App. :partying_face:
+These can be triggered from the **Dynamic Icon** screen.
 
-### Now what?
+---
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## 🌐 WebView + Hybrid UI
 
-# Troubleshooting
+Includes:
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- Loading dynamic remote web content
+- Bi-directional communication between WebView and React Native
+- JavaScript injection inside the WebView
 
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---

@@ -1,0 +1,23 @@
+{
+  "screen": "home",
+  "version": "2.1",
+  "components": [
+    {
+      "type": "hero_banner",
+      "imageUrl": "https://picsum.photos/800/400",
+      "action": "navigate://products/sale"
+    },
+    {
+      "type": "restaurant_grid",
+      "layout": "2-column",
+      "restaurantIds": ["rest_1", "rest_2", "rest_3", "rest_4"]
+    },
+    {
+      "type": "cta_button",
+      "text": "Explore Offers",
+      "backgroundColor": "#FF6B6B",
+      "textColor": "#FFFFFF",
+      "action": "navigate://offers"
+    }
+  ]
+}
